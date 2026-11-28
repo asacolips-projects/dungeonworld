@@ -15,6 +15,40 @@ export class DwUtility {
     return [null, false, undefined, 0, ''].includes(arg);
   }
 
+  /**
+   * Group spell items by their spell level.
+   *
+   * Pre-creates the standard Dungeon World spell level buckets so empty
+   * sections still render on the sheet, and lazily creates buckets for
+   * non-standard levels (e.g. a manually edited level 2 spell) so an
+   * unexpected level can never crash sheet rendering.
+   *
+   * @param {Array} items   Spell items with a system.spellLevel value
+   * @param {Array} levels  Standard spell levels to pre-create
+   * @return {Object} Map of spellLevel -> array of spell items
+   */
+  static groupSpellsByLevel(items, levels = [0, 1, 3, 5, 7, 9]) {
+    const spells = {};
+    for (const level of levels) {
+      spells[level] = [];
+    }
+
+    for (const item of items) {
+      const level = item.system?.spellLevel;
+      if (level === undefined || level === null || level === '') {
+        continue;
+      }
+
+      if (!spells[level]) {
+        spells[level] = [];
+      }
+
+      spells[level].push(item);
+    }
+
+    return spells;
+  }
+
   static async getEquipment(update = false) {
     if (typeof game.items == 'undefined') {
       return false;

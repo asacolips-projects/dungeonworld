@@ -13,7 +13,8 @@
     "patch": "gulp patch",
     "minor": "gulp minor",
     "major": "gulp major",
-    "symlinks:create": "node ./tools/create-symlink.mjs"
+    "symlinks:create": "node ./tools/create-symlink.mjs",
+    "test": "node --test"
   },
   "browserslist": [
     "last 3 versions"
