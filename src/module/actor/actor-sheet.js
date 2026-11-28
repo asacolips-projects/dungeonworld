@@ -244,14 +244,7 @@ export class DwActorSheet extends foundry.appv1.sheets.ActorSheet {
     const specialMoves = [];
     const equipment = [];
     const bonds = [];
-    const spells = {
-      0: [],
-      1: [],
-      3: [],
-      5: [],
-      7: [],
-      9: []
-    };
+    const spells = [];
 
     // Iterate through items, allocating to containers
     // let totalWeight = 0;
@@ -294,9 +287,7 @@ export class DwActorSheet extends foundry.appv1.sheets.ActorSheet {
         }
       }
       else if (i.type === 'spell') {
-        if (i.system.spellLevel != undefined) {
-          spells[i.system.spellLevel].push(i);
-        }
+        spells.push(i);
       }
       // If this is equipment, we currently lump it together.
       else if (i.type === 'equipment') {
@@ -315,7 +306,7 @@ export class DwActorSheet extends foundry.appv1.sheets.ActorSheet {
     sheetData.advancedMoves = advancedMoves;
     sheetData.specialMoves = specialMoves;
     // Spells
-    sheetData.spells = spells;
+    sheetData.spells = DwUtility.groupSpellsByLevel(spells);
     // Equipment
     sheetData.equipment = equipment;
     // Bonds
